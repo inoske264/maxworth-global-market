@@ -2,41 +2,782 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MAXWORTH GLOBAL MARKET - Shop Smart. Live Better. Worldwide.">
-    <title>MAXWORTH GLOBAL MARKET</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            min-height: 100%;
-            background: #000;
-        }
-
-        .homepage {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxworth Global Market | Shop Online</title>
+<meta name="description" content="Shop quality products at Maxworth Global Market.">
+<style>
+:root {
+  --navy:#101d35;
+  --gold:#c99b45;
+  --light:#f6f7f9;
+  --text:#202938;
+  --muted:#687386;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:#fff;
+}
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #0002;
+}
+.topbar {
+  max-width:1200px;
+  margin:auto;
+  padding:17px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo {
+  color:white;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:.5px;
+  text-decoration:none;
+}
+.logo span { color:var(--gold); }
+nav { display:flex; gap:25px; align-items:center; }
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover { color:var(--gold); }
+.header-actions { display:flex; gap:10px; }
+.header-btn {
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff70;
+  padding:10px 14px;
+  border-radius:4px;
+}
+.header-btn:hover { background:var(--gold); color:#111; }
+#menuButton { display:none; }
+.hero {
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,#101d35ed,#101d3590),
+    url("Maxworth%20Global%20Market%20Homepage.png") center/cover no-repeat,
+    var(--navy);
+  color:white;
+}
+.hero-content {
+  max-width:1200px;
+  width:100%;
+  margin:auto;
+  padding:75px 25px;
+}
+.hero small {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(36px,6vw,62px);
+  line-height:1.08;
+  max-width:680px;
+  margin:18px 0;
+}
+.hero p {
+  color:#e2e6ed;
+  max-width:540px;
+  line-height:1.8;
+}
+.primary-btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#171717;
+  border:0;
+  padding:14px 24px;
+  border-radius:4px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:18px;
+}
+.primary-btn:hover { background:#e0b65f; }
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:65px 22px;
+}
+.section-heading {
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:28px;
+}
+.section-heading h2 {
+  margin:0;
+  font-size:30px;
+  color:var(--navy);
+}
+.section-heading p { color:var(--muted); margin:8px 0 0; }
+.tools {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.tools input,.tools select {
+  padding:12px;
+  border:1px solid #dce0e6;
+  border-radius:4px;
+  background:white;
+}
+.tools input { flex:1; min-width:180px; }
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.product-card {
+  border:1px solid #e6e8ec;
+  background:white;
+  border-radius:5px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #101d3514;
+}
+.product-image {
+  height:210px;
+  background:#eef1f5;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.product-placeholder {
+  color:#8791a0;
+  font-size:13px;
+}
+.product-info { padding:18px; }
+.product-info h3 { margin:0 0 8px; color:var(--navy); }
+.product-info p {
+  color:var(--muted);
+  font-size:14px;
+  min-height:36px;
+  line-height:1.5;
+}
+.price {
+  color:var(--navy);
+  font-size:19px;
+  font-weight:bold;
+  margin:13px 0;
+}
+.add-btn {
+  width:100%;
+  border:0;
+  padding:12px;
+  background:var(--navy);
+  color:white;
+  border-radius:3px;
+}
+.add-btn:hover { background:var(--gold); color:#111; }
+.empty-results {
+  color:var(--muted);
+  padding:25px 0;
+  grid-column:1/-1;
+}
+.benefits {
+  background:var(--light);
+}
+.benefit-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.benefit {
+  background:white;
+  padding:25px;
+  border:1px solid #e8eaf0;
+}
+.benefit h3 { color:var(--navy); }
+.benefit p { color:var(--muted); line-height:1.6; }
+footer {
+  background:var(--navy);
+  color:white;
+  padding:45px 22px;
+}
+.footer-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:25px;
+}
+footer p { color:#c5ccda; line-height:1.7; }
+footer a { color:var(--gold); text-decoration:none; }
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:30;
+  background:#0008;
+  justify-content:flex-end;
+}
+.overlay.show { display:flex; }
+.drawer {
+  width:min(460px,100%);
+  height:100%;
+  background:white;
+  padding:25px;
+  overflow:auto;
+}
+.drawer-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ddd;
+  padding-bottom:15px;
+}
+.close-btn {
+  border:0;
+  background:#eee;
+  border-radius:4px;
+  padding:9px 12px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #eee;
+  padding:17px 0;
+}
+.cart-item h4 { margin:0 0 7px; }
+.cart-item small { color:var(--muted); }
+.quantity {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  margin-top:9px;
+}
+.quantity button {
+  border:1px solid #ddd;
+  background:white;
+  padding:4px 10px;
+}
+.remove-btn {
+  color:#a52b2b;
+  border:0;
+  background:transparent;
+  padding:5px;
+}
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+  font-weight:bold;
+  margin:25px 0;
+}
+.checkout-btn {
+  width:100%;
+  padding:14px;
+  background:var(--gold);
+  border:0;
+  font-weight:bold;
+  border-radius:4px;
+}
+.checkout-btn:hover { background:#e0b65f; }
+.modal-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#0009;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal-overlay.show { display:flex; }
+.modal {
+  background:white;
+  width:min(500px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:25px;
+  border-radius:6px;
+}
+.modal h2 { color:var(--navy); }
+.modal label {
+  display:block;
+  margin:14px 0 6px;
+  font-size:14px;
+  font-weight:bold;
+}
+.modal input,.modal select {
+  width:100%;
+  padding:12px;
+  border:1px solid #dce0e6;
+  border-radius:4px;
+}
+.modal-note {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+@media(max-width:800px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:64px;
+    left:0;
+    right:0;
+    background:var(--navy);
+    padding:20px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav.open { display:flex; }
+  #menuButton { display:block; }
+  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:520px) {
+  .product-grid,.benefit-grid { grid-template-columns:1fr; }
+  .hero { min-height:380px; }
+  .section { padding:45px 16px; }
+  .topbar { padding:14px; }
+  .logo { font-size:17px; }
+}
+</style>
 </head>
-
 <body>
 
-    <img
-        src="Maxworth%20Global%20Market%20Homepage.png"
-        alt="MAXWORTH GLOBAL MARKET homepage"
-        class="homepage"
-    >
+<header>
+  <div class="topbar">
+    <a class="logo" href="#">MAXWORTH <span>GLOBAL MARKET</span></a>
+    <nav id="navigation">
+      <a href="#">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-btn" id="accountButton">My Account</button>
+      <button class="header-btn" id="cartButton">Cart (<span id="cartCount">0</span>)</button>
+      <button class="header-btn" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
 
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <small>WELCOME TO MAXWORTH</small>
+      <h1>Your Trusted Global Shopping Destination</h1>
+      <p>Discover quality products, convenient shopping and customer-focused service at Maxworth Global Market.</p>
+      <a class="primary-btn" href="#shop">EXPLORE OUR PRODUCTS</a>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="section-heading">
+      <div>
+        <h2>Our Products</h2>
+        <p>Explore our collection and add your favourites to your cart.</p>
+      </div>
+    </div>
+
+    <div class="tools">
+      <input id="searchInput" type="search" placeholder="Search products...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Home">Home & Living</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="benefits" id="about">
+    <div class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Why Shop With Us?</h2>
+          <p>Shopping made simple and convenient.</p>
+        </div>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <h3>Quality Products</h3>
+          <p>We aim to bring customers quality products across different categories.</p>
+        </div>
+        <div class="benefit">
+          <h3>Convenient Ordering</h3>
+          <p>Browse products, add them to your cart and send your order directly to us.</p>
+        </div>
+        <div class="benefit">
+          <h3>Customer Support</h3>
+          <p>Contact our team through WhatsApp for assistance with your order.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="#">MAXWORTH <span>GLOBAL MARKET</span></a>
+      <p>Your trusted global shopping destination.</p>
+    </div>
+    <div>
+      <h3>Contact Us</h3>
+      <p>WhatsApp: +254 187 057 692</p>
+      <a href="https://wa.me/254187057692" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:35px;font-size:13px">
+    © <span id="year"></span> Maxworth Global Market. All rights reserved.
+  </p>
+</footer>
+
+<!-- Shopping cart -->
+<div class="overlay" id="cartOverlay">
+  <div class="drawer">
+    <div class="drawer-heading">
+      <h2>Your Shopping Cart</h2>
+      <button class="close-btn" id="closeCart">Close ✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">KES 0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutButton">PROCEED TO CHECKOUT</button>
+  </div>
+</div>
+
+<!-- Checkout form -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="drawer-heading">
+      <h2>Complete Your Order</h2>
+      <button class="close-btn" id="closeCheckout">✕</button>
+    </div>
+    <form id="checkoutForm">
+      <label for="customerName">Your full name</label>
+      <input id="customerName" required placeholder="Enter your name">
+
+      <label for="customerPhone">Your phone number</label>
+      <input id="customerPhone" required type="tel" placeholder="+254...">
+
+      <label for="customerAddress">Delivery address</label>
+      <input id="customerAddress" required placeholder="Enter your delivery location">
+
+      <label for="paymentMethod">Preferred payment method</label>
+      <select id="paymentMethod" required>
+        <option value="">Choose payment method</option>
+        <option>M-Pesa</option>
+        <option>Visa / Mastercard</option>
+        <option>PayPal</option>
+        <option>Bank Transfer</option>
+        <option>Cash on Delivery</option>
+        <option>Other / Discuss with us</option>
+      </select>
+
+      <p class="modal-note">
+        Your order details will be sent to Maxworth Global Market on WhatsApp.
+        Payment will be arranged and confirmed with our team. This website
+        does not collect card details or process payments directly.
+      </p>
+      <button class="checkout-btn" type="submit">SEND ORDER ON WHATSAPP</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Change these sample products to your real products.
+// Add an image filename when you have product photos.
+const PRODUCTS = [
+  {
+    id:1, name:"Wireless Headphones",
+    category:"Electronics", price:2500,
+    description:"Enjoy your favourite music wherever you go.",
+    image:""
+  },
+  {
+    id:2, name:"Smart Watch",
+    category:"Electronics", price:3500,
+    description:"A stylish everyday smartwatch.",
+    image:""
+  },
+  {
+    id:3, name:"Fashion Bag",
+    category:"Fashion", price:2200,
+    description:"A versatile bag for everyday use.",
+    image:""
+  },
+  {
+    id:4, name:"Home Decor",
+    category:"Home", price:1800,
+    description:"Add a stylish touch to your living space.",
+    image:""
+  },
+  {
+    id:5, name:"Fashion Accessories",
+    category:"Accessories", price:1200,
+    description:"Complete your look with stylish accessories.",
+    image:""
+  },
+  {
+    id:6, name:"Portable Speaker",
+    category:"Electronics", price:2800,
+    description:"Enjoy sound at home or on the move.",
+    image:""
+  }
+];
+
+const WHATSAPP_NUMBER = "254187057692";
+const CURRENCY = "KES";
+
+const money = amount =>
+  CURRENCY + " " + Number(amount).toLocaleString("en-KE");
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  }[char]));
+}
+
+let cart = [];
+try {
+  const saved = JSON.parse(localStorage.getItem("maxworthCart") || "[]");
+  if (Array.isArray(saved)) cart = saved;
+} catch (error) {
+  cart = [];
+}
+
+function saveCart() {
+  localStorage.setItem("maxworthCart", JSON.stringify(cart));
+  updateCart();
+}
+
+function renderProducts() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+  const grid = document.getElementById("productGrid");
+
+  const filtered = PRODUCTS.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.description.toLowerCase().includes(search);
+    const matchesCategory =
+      category === "all" || product.category === category;
+    return matchesSearch && matchesCategory;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="empty-results">No products found. Try another search.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+    <article class="product-card">
+      <div class="product-image">
+        ${product.image
+          ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" onerror="this.style.display='none'">`
+          : `<span class="product-placeholder">Product image coming soon</span>`}
+      </div>
+      <div class="product-info">
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(product.description)}</p>
+        <div class="price">${money(product.price)}</div>
+        <button class="add-btn" data-add="${product.id}">ADD TO CART</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const product = PRODUCTS.find(item => item.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.quantity += 1;
+  else cart.push({...product, quantity:1});
+
+  saveCart();
+  document.getElementById("cartOverlay").classList.add("show");
+}
+
+function updateCart() {
+  const count = cart.reduce((sum,item) => sum + item.quantity,0);
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = money(total);
+
+  const container = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    container.innerHTML = "<p>Your cart is empty. Add some products to get started.</p>";
+    document.getElementById("checkoutButton").disabled = true;
+    return;
+  }
+
+  document.getElementById("checkoutButton").disabled = false;
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div>
+        <h4>${escapeHTML(item.name)}</h4>
+        <small>${money(item.price)} each</small>
+        <div class="quantity">
+          <button data-minus="${item.id}" aria-label="Decrease quantity">−</button>
+          <span>${item.quantity}</span>
+          <button data-plus="${item.id}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <strong>${money(item.price * item.quantity)}</strong><br>
+        <button class="remove-btn" data-remove="${item.id}">Remove</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function changeQuantity(id, change) {
+  const item = cart.find(product => product.id === id);
+  if (!item) return;
+  item.quantity += change;
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  }
+  saveCart();
+}
+
+document.getElementById("productGrid").addEventListener("click", event => {
+  const button = event.target.closest("[data-add]");
+  if (button) addToCart(Number(button.dataset.add));
+});
+
+document.getElementById("cartItems").addEventListener("click", event => {
+  const target = event.target;
+  if (target.dataset.plus) changeQuantity(Number(target.dataset.plus),1);
+  if (target.dataset.minus) changeQuantity(Number(target.dataset.minus),-1);
+  if (target.dataset.remove) {
+    cart = cart.filter(item => item.id !== Number(target.dataset.remove));
+    saveCart();
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("categoryFilter").addEventListener("change",renderProducts);
+
+document.getElementById("cartButton").addEventListener("click",() => {
+  document.getElementById("cartOverlay").classList.add("show");
+});
+
+document.getElementById("closeCart").addEventListener("click",() => {
+  document.getElementById("cartOverlay").classList.remove("show");
+});
+
+document.getElementById("cartOverlay").addEventListener("click",event => {
+  if (event.target.id === "cartOverlay") {
+    event.currentTarget.classList.remove("show");
+  }
+});
+
+document.getElementById("checkoutButton").addEventListener("click",() => {
+  if (!cart.length) return;
+  document.getElementById("cartOverlay").classList.remove("show");
+  document.getElementById("checkoutOverlay").classList.add("show");
+});
+
+document.getElementById("closeCheckout").addEventListener("click",() => {
+  document.getElementById("checkoutOverlay").classList.remove("show");
+});
+
+document.getElementById("checkoutOverlay").addEventListener("click",event => {
+  if (event.target.id === "checkoutOverlay") {
+    event.currentTarget.classList.remove("show");
+  }
+});
+
+document.getElementById("checkoutForm").addEventListener("submit",event => {
+  event.preventDefault();
+  if (!cart.length) return;
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("customerAddress").value.trim();
+  const payment = document.getElementById("paymentMethod").value;
+
+  const total = cart.reduce((sum,item) => sum + item.price * item.quantity,0);
+
+  let message = "Hello Maxworth Global Market! I would like to place an order.%0A%0A";
+  message += "CUSTOMER DETAILS%0A";
+  message += "Name: " + encodeURIComponent(name) + "%0A";
+  message += "Phone: " + encodeURIComponent(phone) + "%0A";
+  message += "Delivery address: " + encodeURIComponent(address) + "%0A";
+  message += "Preferred payment: " + encodeURIComponent(payment) + "%0A%0A";
+  message += "ORDER DETAILS%0A";
+
+  cart.forEach(item => {
+    message += encodeURIComponent(item.name) +
+      " x " + item.quantity +
+      " - " + encodeURIComponent(money(item.price * item.quantity)) + "%0A";
+  });
+
+  message += "%0ATotal: " + encodeURIComponent(money(total));
+  message += "%0A%0APlease confirm availability and delivery details.";
+
+  const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+  window.open(whatsappURL,"_blank","noopener");
+
+  document.getElementById("checkoutOverlay").classList.remove("show");
+});
+
+document.getElementById("accountButton").addEventListener("click",() => {
+  alert("Customer accounts are not enabled yet. Please contact Maxworth Global Market on WhatsApp for assistance.");
+});
+
+document.getElementById("menuButton").addEventListener("click",() => {
+  document.getElementById("navigation").classList.toggle("open");
+});
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click",() => {
+    document.getElementById("navigation").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderProducts();
+updateCart();
+</script>
 </body>
 </html>
+
 
      
