@@ -4,361 +4,1043 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAXWORTH GLOBAL MARKET</title>
+<title>Maxworth Global Market</title>
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --black:#080b10;
+  --navy:#101d35;
+  --gold:#d6aa45;
+  --cream:#f7f7f5;
+  --text:#202735;
+  --muted:#737b88;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:white;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select { font:inherit; }
+button,a { cursor:pointer; }
+a { text-decoration:none; }
 
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  background: #000;
-  font-family: Arial, sans-serif;
+/* HEADER */
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--black);
+  color:white;
+  box-shadow:0 2px 12px #0003;
+}
+.header-inner {
+  max-width:1300px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.logo {
+  color:white;
+  font-weight:800;
+  font-size:20px;
+  letter-spacing:.5px;
+}
+.logo span { color:var(--gold); }
+nav {
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+nav a {
+  color:white;
+  font-size:14px;
+}
+nav a:hover { color:var(--gold); }
+.header-actions {
+  display:flex;
+  gap:9px;
+}
+.header-btn {
+  background:transparent;
+  border:1px solid #ffffff70;
+  color:white;
+  border-radius:4px;
+  padding:10px 13px;
+}
+.header-btn:hover {
+  background:var(--gold);
+  color:#111;
+}
+#menuButton { display:none; }
+
+/* ORIGINAL HOMEPAGE IMAGE */
+.original-home {
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:#000;
+}
+.original-home img {
+  width:100%;
+  height:auto;
+  display:block;
+}
+.image-button {
+  position:absolute;
+  display:block;
+  border:0;
+  background:transparent;
+  z-index:2;
+}
+.image-button:hover {
+  background:#d6aa4520;
+  outline:1px solid #d6aa4570;
 }
 
-/* The original homepage, cropped after Shop by Category */
-.homepage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1000 / 538;
-  overflow: hidden;
-  background: #000;
+/* SHOPPING SECTIONS */
+.section {
+  max-width:1300px;
+  margin:auto;
+  padding:65px 22px;
+}
+.section-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:28px;
+}
+.section-title h2 {
+  margin:0;
+  font-size:30px;
+  color:var(--navy);
+}
+.section-title p {
+  margin:8px 0 0;
+  color:var(--muted);
+}
+.gold-link {
+  color:#8a641b;
+  font-weight:bold;
 }
 
-.homepage-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  display: block;
+/* SEARCH */
+.search-area {
+  background:var(--cream);
+  padding:22px;
+}
+.search-inner {
+  max-width:1300px;
+  margin:auto;
+  display:flex;
+  gap:10px;
+}
+.search-inner input {
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:4px;
+  outline:none;
+}
+.search-inner input:focus {
+  border-color:var(--gold);
+}
+.search-inner button {
+  background:var(--navy);
+  color:white;
+  border:0;
+  padding:0 23px;
+  border-radius:4px;
 }
 
-/* Invisible clickable areas over the original artwork */
-.hit {
-  position: absolute;
-  display: block;
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  z-index: 2;
-  border-radius: 3px;
+/* PRODUCT CARDS */
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.product-card {
+  border:1px solid #e5e7eb;
+  border-radius:5px;
+  overflow:hidden;
+  background:white;
+  transition:.2s;
+}
+.product-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 9px 25px #00000012;
+}
+.product-photo {
+  width:100%;
+  aspect-ratio:1/1;
+  background:#f0f1f3;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.product-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.photo-placeholder {
+  color:#9299a4;
+  text-align:center;
+  padding:15px;
+  font-size:13px;
+}
+.product-details { padding:16px; }
+.product-details h3 {
+  font-size:16px;
+  color:var(--navy);
+  margin:0 0 9px;
+}
+.product-description {
+  font-size:13px;
+  color:var(--muted);
+  min-height:32px;
+  line-height:1.5;
+}
+.product-price {
+  font-size:19px;
+  font-weight:bold;
+  margin:12px 0 7px;
+  color:var(--navy);
+}
+.reviews {
+  font-size:13px;
+  color:#98721d;
+  margin-bottom:10px;
+}
+.delivery {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:13px;
+}
+.add-button {
+  width:100%;
+  padding:12px;
+  border:0;
+  background:var(--navy);
+  color:white;
+  border-radius:3px;
+  font-weight:bold;
+}
+.add-button:hover {
+  background:var(--gold);
+  color:#111;
+}
+.empty-message {
+  grid-column:1/-1;
+  background:var(--cream);
+  padding:30px;
+  color:var(--muted);
 }
 
-.hit:hover {
-  background: rgba(255, 190, 0, 0.10);
+/* CATEGORY LINKS */
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.category-card {
+  display:flex;
+  min-height:110px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+  background:var(--navy);
+  color:white;
+  border:1px solid #263c60;
+  font-weight:bold;
+  border-radius:4px;
+}
+.category-card:hover {
+  background:#263c60;
+  color:var(--gold);
 }
 
-.hit:focus-visible {
-  outline: 2px solid #ffc400;
-  background: rgba(255, 190, 0, 0.12);
+/* ABOUT AND FOOTER */
+.information {
+  background:var(--cream);
+}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.info-card {
+  padding:25px;
+  background:white;
+  border:1px solid #e8e8e8;
+}
+.info-card h3 { color:var(--navy); }
+.info-card p {
+  color:var(--muted);
+  line-height:1.7;
+}
+.payment-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+.payment-list span {
+  background:white;
+  border:1px solid #ddd;
+  border-radius:4px;
+  padding:10px 13px;
+  font-size:13px;
+  font-weight:bold;
+}
+footer {
+  background:var(--black);
+  color:white;
+  padding:45px 22px;
+}
+.footer-inner {
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:30px;
+}
+footer h3 { color:var(--gold); }
+footer p,footer a {
+  color:#c5cbd5;
+  line-height:1.8;
+  font-size:14px;
+}
+footer a:hover { color:var(--gold); }
+.copyright {
+  max-width:1300px;
+  margin:30px auto 0;
+  border-top:1px solid #ffffff25;
+  padding-top:20px;
+  color:#aeb6c3;
+  font-size:12px;
 }
 
-/* Search input sits over the search bar in the image */
-.search-form {
-  position: absolute;
-  left: 39.5%;
-  top: 8.7%;
-  width: 38%;
-  height: 6.3%;
-  z-index: 3;
-  display: flex;
+/* CART DRAWER */
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#0009;
+  justify-content:flex-end;
+}
+.overlay.open { display:flex; }
+.drawer {
+  width:min(480px,100%);
+  height:100%;
+  overflow:auto;
+  padding:24px;
+  background:white;
+}
+.drawer-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ddd;
+  padding-bottom:15px;
+}
+.close-button {
+  padding:9px 12px;
+  border:0;
+  background:#eee;
+  border-radius:3px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:17px 0;
+  border-bottom:1px solid #eee;
+}
+.cart-item h4 { margin:0 0 8px; }
+.cart-item small { color:var(--muted); }
+.quantity {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:10px;
+}
+.quantity button {
+  padding:5px 10px;
+  border:1px solid #ddd;
+  background:white;
+}
+.remove {
+  display:block;
+  margin-top:8px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#a22;
+}
+.total {
+  display:flex;
+  justify-content:space-between;
+  font-size:20px;
+  font-weight:bold;
+  margin:25px 0;
+}
+.checkout {
+  display:block;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:4px;
+  background:var(--gold);
+  font-weight:bold;
+  color:#111;
+}
+.checkout:disabled { opacity:.5; cursor:not-allowed; }
+.cart-note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
 }
 
-.search-form input {
-  width: 89%;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  padding: 0 12px;
-  color: #111;
-  font-size: clamp(8px, 1.2vw, 14px);
+/* MOBILE */
+@media(max-width:900px) {
+  nav {
+    display:none;
+    position:absolute;
+    left:0;
+    right:0;
+    top:60px;
+    padding:20px;
+    background:var(--black);
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav.open { display:flex; }
+  #menuButton { display:block; }
+  .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .category-grid { grid-template-columns:repeat(2,1fr); }
 }
-
-.search-form input::placeholder {
-  color: transparent;
-}
-
-.search-form button {
-  flex: 1;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-/* Category menu appears only after clicking All Categories */
-.category-menu {
-  display: none;
-  position: absolute;
-  z-index: 10;
-  left: 1%;
-  top: 25%;
-  width: min(280px, 45%);
-  padding: 10px;
-  background: #111;
-  border: 1px solid #eeb500;
-  box-shadow: 0 8px 25px #000b;
-}
-
-.category-menu.open { display: block; }
-
-.category-menu button {
-  width: 100%;
-  padding: 12px;
-  text-align: left;
-  color: white;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #ffffff20;
-  cursor: pointer;
-}
-
-.category-menu button:hover {
-  color: #ffc400;
-  background: #ffffff12;
-}
-
-/* Small message panel */
-.message-panel {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #000b;
-}
-
-.message-panel.open { display: flex; }
-
-.message-box {
-  width: min(390px, 100%);
-  padding: 25px;
-  color: white;
-  background: #111;
-  border: 1px solid #d9a900;
-  text-align: center;
-}
-
-.message-box h2 { color: #ffc400; }
-
-.message-box button {
-  padding: 11px 20px;
-  margin: 8px 4px 0;
-  border: 0;
-  cursor: pointer;
-}
-
-.message-box .gold {
-  color: #111;
-  background: #ffc400;
-}
-
-@media (max-width: 600px) {
-  .search-form input { padding: 0 5px; }
+@media(max-width:600px) {
+  .header-inner { padding:12px; gap:8px; }
+  .logo { font-size:15px; }
+  .header-btn { padding:8px; font-size:12px; }
+  .section { padding:43px 15px; }
+  .section-title h2 { font-size:24px; }
+  .info-grid,.footer-inner { grid-template-columns:1fr; }
+  .search-area { padding:14px; }
 }
 </style>
 </head>
 
 <body>
 
-<main class="homepage" id="homepage">
+<script>
+/*
+  IMPORTANT: CHANGE THIS TO YOUR REAL SHOPIFY STORE DOMAIN.
+  Example: https://maxworth-market.myshopify.com
+*/
+const SHOPIFY_STORE = "https://YOUR-STORE.myshopify.com";
 
-  <!-- Keep this image in the same folder as index.html -->
+const WHATSAPP_NUMBER = "254187057692";
+const CURRENCY = "KES";
+
+/*
+  Add your real Shopify variant IDs to each product.
+  A variant ID is needed for the Shopify checkout button.
+  Replace the sample products with your own products.
+*/
+const PRODUCTS = [
+  {
+    id:1,
+    variantId:"",
+    name:"Product One",
+    category:"Electronics",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:2,
+    variantId:"",
+    name:"Product Two",
+    category:"Fashion",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:3,
+    variantId:"",
+    name:"Product Three",
+    category:"Home & Kitchen",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:4,
+    variantId:"",
+    name:"Product Four",
+    category:"Accessories",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:5,
+    variantId:"",
+    name:"Product Five",
+    category:"Beauty",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:6,
+    variantId:"",
+    name:"Product Six",
+    category:"Electronics",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:7,
+    variantId:"",
+    name:"Product Seven",
+    category:"Fashion",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  },
+  {
+    id:8,
+    variantId:"",
+    name:"Product Eight",
+    category:"Home & Kitchen",
+    price:0,
+    description:"Add your product description here.",
+    image:"",
+    rating:"★★★★★",
+    reviewCount:0,
+    delivery:"Add delivery information",
+    duration:"Add delivery duration"
+  }
+];
+</script>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">MAXWORTH <span>GLOBAL MARKET</span></a>
+
+    <nav id="navigation">
+      <a href="#">Home</a>
+      <a href="#products">Products</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-btn" id="accountButton">My Account</button>
+      <button class="header-btn" id="cartButton">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+      <button class="header-btn" id="menuButton">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ORIGINAL IMAGE -->
+<section class="original-home" id="home">
   <img
-    class="homepage-image"
     src="Maxworth%20Global%20Market%20Homepage.png"
     alt="Maxworth Global Market original homepage"
   >
 
-  <!-- TOP INFORMATION BAR -->
-  <button class="hit" style="left:0%;top:0%;width:15%;height:4.5%"
-    onclick="contact('I would like to know about worldwide shipping.')"
-    aria-label="Worldwide shipping"></button>
+  <!-- Original image navigation click areas -->
+  <a class="image-button"
+     href="#categories"
+     style="left:0%;top:18%;width:18%;height:7%"
+     aria-label="Shop categories"></a>
 
-  <button class="hit" style="left:15%;top:0%;width:18%;height:4.5%"
-    onclick="contact('I would like to ask about shipping offers.')"
-    aria-label="Shipping offers"></button>
+  <a class="image-button"
+     href="#products"
+     style="left:3%;top:59%;width:15%;height:7%"
+     aria-label="Shop now"></a>
 
-  <button class="hit" style="left:33%;top:0%;width:17%;height:4.5%"
-    onclick="contact('I would like information about secure payments.')"
-    aria-label="Secure payments"></button>
+  <a class="image-button"
+     href="#categories"
+     style="left:87%;top:79%;width:12%;height:5%"
+     aria-label="View categories"></a>
+</section>
 
-  <button class="hit" style="left:75%;top:0%;width:15%;height:4.5%"
-    onclick="contact('I need customer support.')"
-    aria-label="Customer support"></button>
-
-  <button class="hit" style="left:90%;top:0%;width:10%;height:4.5%"
-    onclick="contact('I need help with my account.')"
-    aria-label="Account"></button>
-
-  <!-- LOGO AREA -->
-  <button class="hit" style="left:2%;top:5%;width:31%;height:12%"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})"
-    aria-label="Maxworth home"></button>
-
-  <!-- SEARCH BAR -->
-  <form class="search-form" id="searchForm">
-    <input id="searchInput" type="search"
+<!-- SEARCH -->
+<section class="search-area">
+  <form class="search-inner" id="searchForm">
+    <input
+      id="searchInput"
+      type="search"
       placeholder="Search for products..."
-      aria-label="Search for products">
-    <button type="submit" aria-label="Search"></button>
+      aria-label="Search products"
+    >
+    <button type="submit">SEARCH</button>
   </form>
+</section>
 
-  <!-- WISHLIST AND CART -->
-  <button class="hit" style="left:82%;top:7%;width:9%;height:8%"
-    onclick="contact('I would like help with my wishlist.')"
-    aria-label="Wishlist"></button>
-
-  <button class="hit" style="left:91%;top:7%;width:8%;height:8%"
-    onclick="contact('I would like to place an order. Please help me with the shopping cart.')"
-    aria-label="Shopping cart"></button>
-
-  <!-- MAIN NAVIGATION -->
-  <button class="hit" style="left:0%;top:18%;width:17.6%;height:6.4%"
-    onclick="toggleCategories()"
-    aria-label="All categories"></button>
-
-  <button class="hit" style="left:21.5%;top:18%;width:6.5%;height:6.4%"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})"
-    aria-label="Home"></button>
-
-  <button class="hit" style="left:28.5%;top:18%;width:9%;height:6.4%"
-    onclick="contact('Please show me your best-selling products.')"
-    aria-label="Best sellers"></button>
-
-  <button class="hit" style="left:38%;top:18%;width:6.5%;height:6.4%"
-    onclick="contact('Please tell me about your current deals.')"
-    aria-label="Deals"></button>
-
-  <button class="hit" style="left:44%;top:18%;width:9%;height:6.4%"
-    onclick="contact('Please tell me about your new arrivals.')"
-    aria-label="New arrivals"></button>
-
-  <button class="hit" style="left:53%;top:18%;width:8%;height:6.4%"
-    onclick="contact('I would like to know more about Maxworth Global Market.')"
-    aria-label="About us"></button>
-
-  <button class="hit" style="left:60%;top:18%;width:8%;height:6.4%"
-    onclick="contact('I would like to contact Maxworth Global Market.')"
-    aria-label="Contact"></button>
-
-  <!-- SHOP NOW BUTTON IN THE ORIGINAL BANNER -->
-  <button class="hit" style="left:3.4%;top:59%;width:14%;height:6.5%"
-    onclick="document.getElementById('categoryStart').scrollIntoView({behavior:'smooth',block:'center'})"
-    aria-label="Shop now"></button>
-
-  <!-- VIEW ALL CATEGORIES -->
-  <button class="hit" style="left:87.5%;top:79.8%;width:11.5%;height:3.2%"
-    onclick="toggleCategories()"
-    aria-label="View all categories"></button>
-
-  <!-- CATEGORY CARDS -->
-  <div id="categoryStart"></div>
-
-  <button class="hit" style="left:2%;top:82.5%;width:12.7%;height:15%"
-    onclick="contact('I am interested in Electronics. Please show me available products.')"
-    aria-label="Electronics"></button>
-
-  <button class="hit" style="left:15.5%;top:82.5%;width:12%;height:15%"
-    onclick="contact('I am interested in Accessories. Please show me available products.')"
-    aria-label="Accessories"></button>
-
-  <button class="hit" style="left:28.2%;top:82.5%;width:12%;height:15%"
-    onclick="contact('I am interested in Home and Kitchen products.')"
-    aria-label="Home and Kitchen"></button>
-
-  <button class="hit" style="left:41%;top:82.5%;width:12.5%;height:15%"
-    onclick="contact('I am interested in Beauty and Personal Care products.')"
-    aria-label="Beauty and Personal Care"></button>
-
-  <button class="hit" style="left:54.3%;top:82.5%;width:10.5%;height:15%"
-    onclick="contact('I am interested in Fashion products.')"
-    aria-label="Fashion"></button>
-
-  <button class="hit" style="left:65.5%;top:82.5%;width:12.2%;height:15%"
-    onclick="contact('I am interested in Toys and Games.')"
-    aria-label="Toys and Games"></button>
-
-  <button class="hit" style="left:78.5%;top:82.5%;width:10%;height:15%"
-    onclick="contact('I am interested in Fitness products.')"
-    aria-label="Fitness"></button>
-
-  <button class="hit" style="left:89.2%;top:82.5%;width:9.5%;height:15%"
-    onclick="contact('I am interested in Baby and Kids products.')"
-    aria-label="Baby and Kids"></button>
-
-  <!-- CATEGORY MENU -->
-  <div class="category-menu" id="categoryMenu">
-    <button onclick="contact('I am interested in Electronics.')">Electronics</button>
-    <button onclick="contact('I am interested in Accessories.')">Accessories</button>
-    <button onclick="contact('I am interested in Home and Kitchen.')">Home & Kitchen</button>
-    <button onclick="contact('I am interested in Beauty and Personal Care.')">Beauty & Personal Care</button>
-    <button onclick="contact('I am interested in Fashion.')">Fashion</button>
-    <button onclick="contact('I am interested in Toys and Games.')">Toys & Games</button>
-    <button onclick="contact('I am interested in Fitness products.')">Fitness</button>
-    <button onclick="contact('I am interested in Baby and Kids products.')">Baby & Kids</button>
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-title">
+    <div>
+      <h2>Our Products</h2>
+      <p>Discover products available at Maxworth Global Market.</p>
+    </div>
+    <a class="gold-link" id="allProductsLink" href="#">View all products →</a>
   </div>
 
-</main>
+  <div class="product-grid" id="productGrid"></div>
+</section>
 
-<div class="message-panel" id="messagePanel">
-  <div class="message-box">
-    <h2>MAXWORTH GLOBAL MARKET</h2>
-    <p id="messageText">How can we help you?</p>
-    <button class="gold" id="whatsappButton">Continue on WhatsApp</button>
-    <button onclick="closeMessage()">Close</button>
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-title">
+    <div>
+      <h2>Shop by Category</h2>
+      <p>Explore the different departments in our store.</p>
+    </div>
+  </div>
+
+  <div class="category-grid" id="categoryGrid">
+    <a class="category-card" data-category="Electronics" href="#">Electronics</a>
+    <a class="category-card" data-category="Fashion" href="#">Fashion</a>
+    <a class="category-card" data-category="Home & Kitchen" href="#">Home & Kitchen</a>
+    <a class="category-card" data-category="Accessories" href="#">Accessories</a>
+    <a class="category-card" data-category="Beauty" href="#">Beauty & Personal Care</a>
+    <a class="category-card" data-category="Toys & Games" href="#">Toys & Games</a>
+    <a class="category-card" data-category="Fitness" href="#">Fitness</a>
+    <a class="category-card" data-category="Baby & Kids" href="#">Baby & Kids</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="information" id="about">
+  <div class="section">
+    <div class="section-title">
+      <div>
+        <h2>About Maxworth Global Market</h2>
+        <p>Your shopping destination for products from different categories.</p>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Our Store</h3>
+        <p>
+          Maxworth Global Market brings a variety of products together
+          in one convenient online shopping destination.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Shopping Experience</h3>
+        <p>
+          Browse products, compare prices, read product reviews
+          and place your orders online.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Customer Support</h3>
+        <p>
+          Our team can assist with product enquiries, orders,
+          payment questions and delivery information.
+        </p>
+        <a class="gold-link"
+           href="https://wa.me/254187057692"
+           target="_blank" rel="noopener">Contact us on WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="section">
+  <div class="section-title">
+    <div>
+      <h2>Payment Options</h2>
+      <p>Available payment methods depend on the payment services enabled at checkout.</p>
+    </div>
+  </div>
+
+  <div class="payment-list">
+    <span>M-Pesa</span>
+    <span>Pesapal</span>
+    <span>PayPal</span>
+    <span>Payoneer</span>
+    <span>Visa</span>
+    <span>Mastercard</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div>
+      <a class="logo" href="#">MAXWORTH <span>GLOBAL MARKET</span></a>
+      <p>Your global shopping destination.</p>
+      <p>Browse, shop and contact our team for assistance.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <p><a href="#products">Our Products</a></p>
+      <p><a href="#categories">Shop Categories</a></p>
+      <p><a href="#about">About Us</a></p>
+      <p><a id="footerShopLink" href="#">Shop on Shopify</a></p>
+    </div>
+
+    <div>
+      <h3>Customer Support</h3>
+      <p><a href="https://wa.me/254187057692" target="_blank" rel="noopener">WhatsApp: +254 187 057 692</a></p>
+      <p><a id="footerAccountLink" href="#">My Account</a></p>
+      <p><a id="footerRegisterLink" href="#">Create Account</a></p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> Maxworth Global Market. All rights reserved.
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="cartOverlay">
+  <div class="drawer">
+    <div class="drawer-heading">
+      <h2>Your Shopping Cart</h2>
+      <button class="close-button" id="closeCart">Close ✕</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="cartTotal">KES 0</span>
+    </div>
+
+    <button class="checkout" id="checkoutButton">
+      CONTINUE TO SHOPIFY CHECKOUT
+    </button>
+
+    <p class="cart-note">
+      Your cart is saved in this browser. Shopify checkout requires
+      the correct Shopify variant IDs for the products you add.
+    </p>
   </div>
 </div>
 
 <script>
-const WHATSAPP_NUMBER = "254187057692";
+const money = amount =>
+  CURRENCY + " " + Number(amount).toLocaleString("en-KE");
 
-function contact(message) {
-  const url = "https://wa.me/" + WHATSAPP_NUMBER +
-    "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank", "noopener");
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#039;"
+  }[c]));
 }
 
-function toggleCategories() {
-  document.getElementById("categoryMenu").classList.toggle("open");
+function validShopifyStore() {
+  return SHOPIFY_STORE.startsWith("https://") &&
+    !SHOPIFY_STORE.includes("YOUR-STORE");
 }
 
-function closeMessage() {
-  document.getElementById("messagePanel").classList.remove("open");
+function shopifyUrl(path) {
+  if (!validShopifyStore()) {
+    alert("Please add your real Shopify store address in the website settings first.");
+    return null;
+  }
+  return SHOPIFY_STORE.replace(/\/$/,"") + path;
 }
 
-document.getElementById("searchForm").addEventListener("submit", function(event) {
+/* PRODUCT DISPLAY */
+let cart = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem("maxworthCart") || "[]");
+  if (Array.isArray(saved)) cart = saved;
+} catch (e) {
+  cart = [];
+}
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+
+  grid.innerHTML = PRODUCTS.map(product => `
+    <article class="product-card">
+      <div class="product-photo">
+        ${product.image
+          ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}">`
+          : `<div class="photo-placeholder">Add your product photo here</div>`}
+      </div>
+
+      <div class="product-details">
+        <h3>${escapeHTML(product.name)}</h3>
+        <div class="product-description">${escapeHTML(product.description)}</div>
+        <div class="product-price">${money(product.price)}</div>
+        <div class="reviews">
+          ${escapeHTML(product.rating)}
+          (${Number(product.reviewCount)} reviews)
+        </div>
+        <div class="delivery">
+          Delivery: ${escapeHTML(product.delivery)}<br>
+          Duration: ${escapeHTML(product.duration)}
+        </div>
+        <button class="add-button" data-add="${product.id}">
+          ADD TO CART
+        </button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function saveCart() {
+  localStorage.setItem("maxworthCart",JSON.stringify(cart));
+  renderCart();
+}
+
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+
+  const existing = cart.find(p => p.id === id);
+
+  if (existing) existing.quantity++;
+  else cart.push({...product,quantity:1});
+
+  saveCart();
+  document.getElementById("cartOverlay").classList.add("open");
+}
+
+function renderCart() {
+  const count = cart.reduce((sum,p) => sum + p.quantity,0);
+  const total = cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = money(total);
+
+  const items = document.getElementById("cartItems");
+
+  if (!cart.length) {
+    items.innerHTML = "<p>Your cart is empty. Add products to begin shopping.</p>";
+    document.getElementById("checkoutButton").disabled = true;
+    return;
+  }
+
+  document.getElementById("checkoutButton").disabled = false;
+
+  items.innerHTML = cart.map(p => `
+    <div class="cart-item">
+      <div>
+        <h4>${escapeHTML(p.name)}</h4>
+        <small>${money(p.price)} each</small>
+        <div class="quantity">
+          <button data-minus="${p.id}">−</button>
+          <span>${p.quantity}</span>
+          <button data-plus="${p.id}">+</button>
+        </div>
+        <button class="remove" data-remove="${p.id}">Remove</button>
+      </div>
+      <strong>${money(p.price*p.quantity)}</strong>
+    </div>
+  `).join("");
+}
+
+function changeQuantity(id,change) {
+  const product = cart.find(p => p.id === id);
+  if (!product) return;
+
+  product.quantity += change;
+  if (product.quantity <= 0) {
+    cart = cart.filter(p => p.id !== id);
+  }
+  saveCart();
+}
+
+document.getElementById("productGrid").addEventListener("click",event => {
+  const button = event.target.closest("[data-add]");
+  if (button) addToCart(Number(button.dataset.add));
+});
+
+document.getElementById("cartItems").addEventListener("click",event => {
+  const el = event.target;
+
+  if (el.dataset.plus) changeQuantity(Number(el.dataset.plus),1);
+  if (el.dataset.minus) changeQuantity(Number(el.dataset.minus),-1);
+
+  if (el.dataset.remove) {
+    cart = cart.filter(p => p.id !== Number(el.dataset.remove));
+    saveCart();
+  }
+});
+
+/* CART BUTTON */
+document.getElementById("cartButton").addEventListener("click",() => {
+  document.getElementById("cartOverlay").classList.add("open");
+});
+
+document.getElementById("closeCart").addEventListener("click",() => {
+  document.getElementById("cartOverlay").classList.remove("open");
+});
+
+document.getElementById("cartOverlay").addEventListener("click",event => {
+  if (event.target.id === "cartOverlay") {
+    event.currentTarget.classList.remove("open");
+  }
+});
+
+/* SHOPIFY CHECKOUT */
+document.getElementById("checkoutButton").addEventListener("click",() => {
+  if (!cart.length) return;
+
+  if (!validShopifyStore()) {
+    alert("Add your Shopify store address before using checkout.");
+    return;
+  }
+
+  const missingVariant = cart.some(p =>
+    !p.variantId || !/^\d+$/.test(String(p.variantId))
+  );
+
+  if (missingVariant) {
+    alert("Your products need their real Shopify variant IDs before Shopify checkout can work. You can still contact us on WhatsApp.");
+    window.open(
+      "https://wa.me/" + WHATSAPP_NUMBER + "?text=" +
+      encodeURIComponent("I would like help ordering: " +
+        cart.map(p => p.name + " x " + p.quantity).join(", ")),
+      "_blank",
+      "noopener"
+    );
+    return;
+  }
+
+  const items = cart.map(p =>
+    p.variantId + ":" + p.quantity
+  ).join(",");
+
+  window.location.href = shopifyUrl("/cart/" + items);
+});
+
+/* SEARCH: normal typing, then Shopify search on submit */
+document.getElementById("searchForm").addEventListener("submit",event => {
   event.preventDefault();
-  const query = document.getElementById("searchInput").value.trim();
 
+  const query = document.getElementById("searchInput").value.trim();
   if (!query) {
     document.getElementById("searchInput").focus();
     return;
   }
 
-  contact("I am looking for: " + query + ". Please help me find this product.");
+  const url = shopifyUrl("/search?q=" + encodeURIComponent(query));
+  if (url) window.location.href = url;
 });
 
-document.getElementById("whatsappButton").addEventListener("click", function() {
-  const message = document.getElementById("messageText").textContent;
-  contact(message);
-  closeMessage();
+/* CATEGORY LINKS */
+document.querySelectorAll("[data-category]").forEach(link => {
+  const category = link.dataset.category;
+  const handle = category.toLowerCase()
+    .replace(/&/g,"and")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+
+  link.href = validShopifyStore()
+    ? SHOPIFY_STORE.replace(/\/$/,"") + "/collections/" + handle
+    : "#categories";
+
+  link.addEventListener("click",event => {
+    if (!validShopifyStore()) {
+      event.preventDefault();
+      alert("Add your Shopify store address to connect your categories.");
+    }
+  });
 });
 
-document.addEventListener("click", function(event) {
-  const menu = document.getElementById("categoryMenu");
-  if (!menu.contains(event.target) &&
-      !event.target.closest('[aria-label="All categories"]') &&
-      !event.target.closest('[aria-label="View all categories"]')) {
-    menu.classList.remove("open");
-  }
+/* ACCOUNT LINKS: Shopify-hosted customer account pages */
+function setAccountLinks() {
+  const login = shopifyUrl("/account/login");
+  const register = shopifyUrl("/account/register");
+
+  document.getElementById("accountButton").onclick = () => {
+    if (login) window.location.href = login;
+  };
+
+  document.getElementById("footerAccountLink").href = login || "#";
+  document.getElementById("footerRegisterLink").href = register || "#";
+}
+
+setAccountLinks();
+
+/* SHOP LINKS */
+const storeLink = shopifyUrl("/");
+if (storeLink) {
+  document.getElementById("allProductsLink").href = storeLink + "collections/all";
+  document.getElementById("footerShopLink").href = storeLink;
+}
+
+/* MOBILE MENU */
+document.getElementById("menuButton").addEventListener("click",() => {
+  document.getElementById("navigation").classList.toggle("open");
 });
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click",() => {
+    document.getElementById("navigation").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderProducts();
+renderCart();
 </script>
 
 </body>
